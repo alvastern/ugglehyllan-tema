@@ -4,30 +4,13 @@ I denna laboration har jag som student fått möjligheten att skapa ett wordpres
 
 **Publicerad webbplats:** [Ugglehyllan på Mittuniversitetets studentserver](https://studenter.miun.se/~alst2511/writeable/wordpress/)
 
-## Webbplatsens innehåll
+## Webbplatsens sidor
 
-- **Hem** visar en introduktion, en presentation av bokhandeln och personalen samt de två senaste nyheterna med utvalda bilder, utdrag och Läs mer-länkar.
-- **Böcker** visar de sex böckerna i sortimentet med omslag, beskrivningar och länkar till beställningsformuläret.
-- **Nyheter** visar publicerade nyheter med fullständig text, utvalda bilder och länkar till Beställ.
-- **Beställ böcker** innehåller ett beställningsformulär där besökaren kan ange antal exemplar för flera titlar.
-- **AI-användning** beskriver hur ChatGPT användes som stöd och vilka slutsatser jag drog.
-
-Innehållet redigeras i WordPress med vanliga block. Nyheter hanteras som inlägg. Sidfoten har en registrerad widgetyta som visar de senaste inläggen.
-
-## Temafiler
-
-| Fil | Funktion |
-| --- | --- |
-| `style.css` | Temainformation och webbplatsens stilmall |
-| `functions.php` | Laddar stilmallen och registrerar huvudmenyn, stöd för utvalda bilder och widgetytan |
-| `header.php` och `footer.php` | Gemensamt sidhuvud och sidfot |
-| `front-page.php` | Startsida med redigerbart innehåll och de senaste nyheterna |
-| `home.php` | Nyhetssida med publicerade inlägg |
-| `index.php` | Reservmall för innehåll utan en mer specifik mall |
-| `template-wide.php` | Sidmallen **Bred sida**, som används för Böcker |
-| `template-narrow.php` | Sidmallen **Smal sida**, som används för Beställ böcker |
-
-Sidan **AI-användning** använder standardmallen.
+- **Hem** - visar en introduktion, en presentation av bokhandeln och personalen samt de två senaste nyheterna med utvalda bilder, utdrag och Läs mer-länkar.
+- **Böcker** - visar de sex böckerna i sortimentet med omslag, beskrivningar och länkar till beställningsformuläret.
+- **Nyheter** - visar publicerade nyheter med fullständig text, utvalda bilder och länkar till Beställ.
+- **Beställ böcker** - innehåller ett beställningsformulär där besökaren kan ange antal exemplar för flera titlar.
+- **AI-användning** - beskriver hur ChatGPT användes som stöd och vilka slutsatser jag drog.
 
 ## Tillägg
 
@@ -47,4 +30,4 @@ Sidan **AI-användning** använder standardmallen.
 
 ## Användarroller
 
-Den publicerade webbplatsen har ett administratörskonto för att hantera webbplatsens inställningar och ett redaktörskonto för att hantera innehåll. Inloggningsuppgifterna lämnas separat i inlämningslådan.
+Den publicerade webbplatsen har ett administratörskonto för att hantera webbplatsens inställningar och ett redaktörskonto för att hantera innehåll.
