@@ -1,0 +1,481 @@
+/*
+Theme Name: Ugglehyllan
+Description: Ett egenskapat wordpress-tema.
+Version: 1.0.1
+Text Domain: ugglehyllan
+*/
+
+:root {
+  color-scheme: light;
+  --espresso: #2b1a13;
+  --ink: #34231b;
+  --paper: #fbf6eb;
+  --surface: #fffdf8;
+  --sage: #dce5d2;
+  --link: #684128;
+  --border: #c9b8a5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+main {
+  flex: 1;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand {
+  margin-block: 0 0.65em;
+  font-family: Georgia, serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.38rem;
+}
+
+h4 {
+  font-size: 1.18rem;
+}
+
+p {
+  margin-block: 0 1rem;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid #ad6d00;
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(72rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.intro,
+.prose,
+.about > p {
+  max-width: 68ch;
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.sr-only,
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+}
+
+/* Sidhuvud och sidfot */
+
+.site-header,
+.site-footer {
+  background: var(--espresso);
+  color: var(--paper);
+}
+
+.site-header a,
+.site-footer a {
+  color: inherit;
+}
+
+.header-inner,
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.45rem 0.2rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Startsida och kort */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  border-radius: 1rem;
+  background: var(--sage);
+}
+
+.hero p {
+  max-width: 48ch;
+}
+
+/* Låt textgruppen och bildblocket använda varsin kolumn. */
+.hero > .wp-block-group__inner-container {
+  display: contents;
+}
+
+/* Bildblocket kan ligga direkt i topprutan eller i WordPress behållare. */
+.hero > .wp-block-image,
+.hero > .wp-block-group__inner-container > .wp-block-image {
+  width: min(100%, 15rem);
+  margin: 0;
+  justify-self: center;
+}
+
+.hero .wp-block-image img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 0.4rem;
+  box-shadow: 0 0.6rem 1.2rem rgb(43 26 19 / 20%);
+}
+
+.hero .wp-block-button__link {
+  padding: 0.7rem 1rem;
+  border-radius: 0.35rem;
+  background: var(--espresso);
+  color: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.hero .wp-block-button__link:hover {
+  background: var(--link);
+}
+
+.section {
+  margin-top: clamp(2rem, 6vw, 4.5rem);
+}
+
+.about {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--surface);
+}
+
+.book-cover {
+  width: 100%;
+  height: 16rem;
+  padding: 1rem;
+  background: #efe4d5;
+  object-fit: contain;
+}
+
+.card-content {
+  padding: 1.25rem;
+}
+
+.card-content h2 {
+  font-size: 1.45rem;
+}
+
+.card-content a {
+  font-weight: 650;
+}
+
+.section > .grid + p {
+  margin-top: 1rem;
+}
+
+/* Knappar */
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: var(--espresso);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--link);
+}
+
+.button:disabled {
+  background: #6b5b51;
+}
+
+/* Beställningsformulär */
+
+.order-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 46rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  box-shadow: 0 0.5rem 1.5rem rgb(43 26 19 / 8%);
+}
+
+.form-note,
+.order-books,
+.order-form > .form-field:has(textarea),
+.order-form > .button {
+  grid-column: 1 / -1;
+}
+
+.form-note {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #526b4c;
+  border-radius: 0.35rem;
+  background: var(--sage);
+}
+
+.order-books {
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem clamp(0.75rem, 3vw, 1.25rem) 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--paper);
+}
+
+.order-books legend {
+  padding-inline: 0.35rem;
+  color: var(--espresso);
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.order-books > p {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.form-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-weight: 650;
+}
+
+.order-books .form-field {
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.order-books label {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #856e5e;
+  border-radius: 0.35rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.order-books input[type="number"] {
+  padding-inline: 0.4rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.order-form > .button {
+  justify-self: start;
+  max-width: 100%;
+}
+
+@media (max-width: 38rem) {
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .order-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .order-form > .button {
+    width: 100%;
+  }
+}
+
+/* Sidmallar */
+
+.page-wide {
+  max-width: 72rem;
+}
+
+.page-narrow {
+  max-width: 46rem;
+}
+
+/* Lägg rutnätet på behållaren som faktiskt innehåller bokkorten. */
+.wp-block-group.grid > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+}
+
+/* Ge korten hela bredden i sina respektive kolumner. */
+.wp-block-group.grid > .wp-block-group__inner-container > .card {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+/* Centrera omslaget och håll det inom bildytan. */
+.wp-block-group.grid .card figure.book-cover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 16rem;
+  margin: 0;
+  padding: 1rem;
+  background: #efe4d5;
+}
+
+/* Åsidosätt bildstorleken som WordPress sparat direkt på bilden. */
+.wp-block-group.grid .card figure.book-cover img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.wp-block-group.grid .card .wp-block-heading,
+.wp-block-group.grid .card p,
+.wp-block-group.grid .card .wp-block-buttons {
+  margin: 1.25rem;
+}
+
+.wp-block-group.grid .card h2 {
+  font-size: 1.45rem;
+}
+
+.wp-block-group.grid .card .wp-block-button__link {
+  padding: 0;
+  background: transparent;
+  color: var(--link);
+  font-weight: 650;
+  text-decoration: underline;
+}
+
+.about > .wp-block-group__inner-container > p {
+  max-width: 68ch;
+}
